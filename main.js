@@ -11,7 +11,7 @@ function createWindow() {
     minHeight: 600,
     backgroundColor: '#f4ead5',
     icon: path.join(__dirname, 'build', 'icon.png'),
-    title: 'Pixel Press',
+    title: 'Pixel Press - By Jualard',
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -92,11 +92,14 @@ function createMenu() {
         {
           label: 'Acerca de Pixel Press',
           click: function () {
+            // Leemos la versión directamente del paquete (se actualiza solo)
+            const version = app.getVersion(); 
+            
             dialog.showMessageBox(mainWindow, {
               type: 'info',
               title: 'Acerca de Pixel Press',
-              message: 'Pixel Press v2.0.0',
-              detail: 'Redimensionador de imágenes por lotes con corrección automática.\n\n100% local · Sin telemetría.\n\nEdición Retro © 2025'
+              message: `Pixel Press v${version}`,
+              detail: 'Desarrollado por Jualmarxkh Dominguez Quiñones (JUALARD)\n\nRedimensionador de imágenes por lotes con corrección automática.\n\n100% local · Sin telemetría.\n\nEdición Retro © 2026'
             });
           }
         }
