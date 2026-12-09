@@ -1,5 +1,8 @@
 # Dependencias
 node_modules/
+dist/
+build/
+*.exe
 
 # Archivos de compilación y distribución
 dist/
