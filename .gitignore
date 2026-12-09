@@ -3,6 +3,7 @@ node_modules/
 dist/
 build/
 *.exe
+main.jsc
 
 # Archivos de compilación y distribución
 dist/

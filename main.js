@@ -10,7 +10,6 @@ function createWindow() {
     minWidth: 800,
     minHeight: 600,
     backgroundColor: '#f4ead5',
-    // Usa el PNG para el ícono de la ventana (y barra de tareas en dev)
     icon: path.join(__dirname, 'build', 'icon.png'),
     title: 'Pixel Press',
     show: false,
@@ -24,24 +23,20 @@ function createWindow() {
 
   mainWindow.loadFile('index.html');
 
-  // Mostrar solo cuando esté lista (evita parpadeo blanco)
-  mainWindow.once('ready-to-show', () => {
+  mainWindow.once('ready-to-show', function () {
     mainWindow.show();
   });
 
-  // Abrir enlaces externos en el navegador por defecto, no en la app
-  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+  mainWindow.webContents.setWindowOpenHandler(function (details) {
+    shell.openExternal(details.url);
     return { action: 'deny' };
   });
 
-  // Modo dev con DevTools si se pasa --dev
   if (process.argv.includes('--dev')) {
     mainWindow.webContents.openDevTools({ mode: 'detach' });
   }
 }
 
-// Menú personalizado para la app de escritorio
 function createMenu() {
   const template = [
     {
@@ -50,16 +45,19 @@ function createMenu() {
         {
           label: 'Abrir imágenes...',
           accelerator: process.platform === 'darwin' ? 'Cmd+O' : 'Ctrl+O',
-          click: () => {
-            // Envía la señal al frontend para abrir el selector de archivos nativo
-            if (mainWindow) mainWindow.webContents.executeJavaScript("document.getElementById('fileInput').click()");
+          click: function () {
+            if (mainWindow) {
+              mainWindow.webContents.executeJavaScript("document.getElementById('fileInput').click()");
+            }
           }
         },
         { type: 'separator' },
         {
           label: 'Salir',
           accelerator: process.platform === 'darwin' ? 'Cmd+Q' : 'Ctrl+Q',
-          click: () => app.quit()
+          click: function () {
+            app.quit();
+          }
         }
       ]
     },
@@ -93,7 +91,7 @@ function createMenu() {
       submenu: [
         {
           label: 'Acerca de Pixel Press',
-          click: () => {
+          click: function () {
             dialog.showMessageBox(mainWindow, {
               type: 'info',
               title: 'Acerca de Pixel Press',
@@ -109,15 +107,19 @@ function createMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(function () {
   createWindow();
   createMenu();
 
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+  app.on('activate', function () {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
   });
 });
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
+app.on('window-all-closed', function () {
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
 });
