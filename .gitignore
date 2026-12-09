@@ -1,0 +1,10 @@
+# Dependencias
+node_modules/
+
+# Archivos de compilación y distribución
+dist/
+out/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
