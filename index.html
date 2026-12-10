@@ -12,26 +12,26 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --paper: #f4ead5; --paper-dark: #e8dcc0;
-    --ink: #2b2118; --ink-soft: #5c4a38;
-    --rust: #c94b2b; --rust-dark: #a83a1f;
-    --mustard: #e6a532; --teal: #2a6f6b; --teal-dark: #1e524f;
-    --cream: #fbf3e0;
-    --shadow-hard: 4px 4px 0 var(--ink);
+    --paper: #f4ead5; --paper-dark: #e8dcc0; --ink: #2b2118; --ink-soft: #5c4a38;
+    --rust: #c94b2b; --rust-dark: #a83a1f; --mustard: #e6a532; --teal: #2a6f6b; --teal-dark: #1e524f;
+    --cream: #fbf3e0; --shadow-hard: 4px 4px 0 var(--ink);
   }
   html, body { height: 100%; }
   body {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    background-color: var(--paper);
+    font-family: 'Space Grotesk', system-ui, sans-serif; background-color: var(--paper);
     background-image: radial-gradient(circle at 1px 1px, rgba(43,33,24,0.08) 1px, transparent 0), radial-gradient(ellipse at top left, rgba(230,165,50,0.10), transparent 60%), radial-gradient(ellipse at bottom right, rgba(201,75,43,0.08), transparent 60%);
-    background-size: 20px 20px, 100% 100%, 100% 100%;
-    min-height: 100vh; padding: 32px 20px;
-    color: var(--ink); position: relative; overflow-x: hidden;
-    -webkit-user-select: none; user-select: none;
+    background-size: 20px 20px, 100% 100%, 100% 100%; min-height: 100vh; padding: 32px 20px;
+    color: var(--ink); position: relative; overflow-x: hidden; -webkit-user-select: none; user-select: none;
   }
   body::after { content: ''; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(43,33,24,0.015) 2px, rgba(43,33,24,0.015) 4px); z-index: 9999; mix-blend-mode: multiply; }
   input, textarea { -webkit-user-select: text; user-select: text; }
   .container { max-width: 1040px; margin: 0 auto; position: relative; }
+  
+  .lang-switch { position: absolute; top: 20px; right: 20px; display: flex; gap: 5px; z-index: 100; }
+  .lang-btn { padding: 6px 12px; border: 2px solid var(--ink); background: var(--cream); font-family: 'DM Mono', monospace; font-size: 12px; font-weight: bold; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .lang-btn.active { background: var(--rust); color: var(--cream); border-color: var(--rust-dark); }
+  .lang-btn:hover:not(.active) { background: var(--mustard); }
+
   .masthead { text-align: center; margin-bottom: 28px; padding: 8px 0 24px; border-bottom: 3px double var(--ink); position: relative; }
   .masthead::before, .masthead::after { content: '✦'; position: absolute; bottom: -14px; font-size: 16px; color: var(--rust); background: var(--paper); padding: 0 8px; }
   .masthead::before { left: 50%; transform: translateX(-50%) translateX(-18px); }
@@ -105,7 +105,6 @@
   .auto-info { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-soft); line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--ink-soft); }
   .auto-info strong { color: var(--teal-dark); }
 
-  /* Herramientas (Crop/Rotar) */
   .tools-panel { margin-top: 20px; padding: 18px; background: var(--paper); border: 2px solid var(--ink); border-left: 6px solid var(--rust); border-radius: 3px; }
   .tools-grid { display: flex; gap: 10px; flex-wrap: wrap; }
   .tool-btn { flex: 1; min-width: 100px; padding: 10px; background: var(--cream); border: 2px solid var(--ink); border-radius: 3px; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: bold; transition: all 0.15s; }
@@ -146,36 +145,41 @@
 </head>
 <body>
 <div class="container">
+  <div class="lang-switch">
+    <button class="lang-btn active" data-lang="es">ES</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+
   <header class="masthead">
-    <div class="kicker">Edición Desktop · Nº 03</div>
+    <div class="kicker" data-i18n="kicker">Edición Desktop · Nº 07</div>
     <h1>Pixel <span>Press</span></h1>
-    <p class="subtitle">Redimensionador + Corrección + Herramientas Pro</p>
+    <p class="subtitle" data-i18n="subtitle">Redimensionador + Corrección + Herramientas Pro</p>
   </header>
 
   <section class="panel">
-    <span class="panel-label">01 · Cargar</span>
+    <span class="panel-label" data-i18n="panel1_title">01 · Cargar</span>
     <div class="drop-zone" id="dropZone">
       <span class="icon">📷</span>
-      <p class="main-text">Haz clic o <strong>arrastra</strong> tus imágenes aquí</p>
-      <p class="hint">JPG · PNG · WEBP — Ctrl+O para abrir el selector</p>
+      <p class="main-text" data-i18n="drop_text">Haz clic o <strong>arrastra</strong> tus imágenes aquí</p>
+      <p class="hint" data-i18n="drop_hint">JPG · PNG · WEBP — Ctrl+O para abrir el selector</p>
     </div>
     <input type="file" id="fileInput" accept="image/*" multiple hidden>
   </section>
 
   <section class="panel">
-    <span class="panel-label">02 · Ajustes</span>
+    <span class="panel-label" data-i18n="panel2_title">02 · Ajustes</span>
     
     <div class="options">
       <div class="option-group">
-        <label>Ancho (px)</label>
+        <label data-i18n="lbl_width">Ancho (px)</label>
         <input type="number" id="width" min="1" placeholder="Auto">
       </div>
       <div class="option-group">
-        <label>Alto (px)</label>
+        <label data-i18n="lbl_height">Alto (px)</label>
         <input type="number" id="height" min="1" placeholder="Auto">
       </div>
       <div class="option-group">
-        <label>Formato</label>
+        <label data-i18n="lbl_format">Formato</label>
         <select id="format">
           <option value="image/jpeg">JPG</option>
           <option value="image/png">PNG</option>
@@ -186,62 +190,62 @@
 
     <div class="checkbox-row">
       <input type="checkbox" id="keepRatio" checked>
-      <label for="keepRatio">Mantener proporción (recomendado)</label>
+      <label for="keepRatio" data-i18n="chk_ratio">Mantener proporción (recomendado)</label>
     </div>
 
     <div class="checkbox-row" style="margin-top: 10px;">
       <input type="checkbox" id="optimizeOnly">
-      <label for="optimizeOnly">Solo optimizar peso (ignorar ancho y alto)</label>
+      <label for="optimizeOnly" data-i18n="chk_optimize">Solo optimizar peso (ignorar ancho y alto)</label>
     </div>
 
     <div class="quality-row">
-      <label>Calidad de salida <span id="qualityValue">85</span></label>
+      <label><span data-i18n="lbl_quality">Calidad de salida</span> <span id="qualityValue">85</span></label>
       <input type="range" id="quality" min="10" max="100" value="85">
     </div>
 
     <div class="auto-panel">
-      <div class="auto-panel-title">Mejora automática de iluminación</div>
+      <div class="auto-panel-title" data-i18n="auto_title">Mejora automática de iluminación</div>
       <div class="checkbox-row" style="margin-top:0;">
         <input type="checkbox" id="autoFix" checked>
-        <label for="autoFix">Corregir automáticamente imágenes oscuras</label>
+        <label for="autoFix" data-i18n="auto_check">Corregir automáticamente imágenes oscuras</label>
       </div>
       <div class="auto-grid" style="margin-top:14px;">
         <div class="option-group">
-          <label>Modo</label>
+          <label data-i18n="auto_mode_lbl">Modo</label>
           <select id="autoMode">
-            <option value="auto">Auto (solo si está oscura)</option>
-            <option value="always">Siempre (realza todas)</option>
-            <option value="off">Nunca</option>
+            <option value="auto" data-i18n="auto_mode_auto">Auto (solo si está oscura)</option>
+            <option value="always" data-i18n="auto_mode_always">Siempre (realza todas)</option>
+            <option value="off" data-i18n="auto_mode_off">Nunca</option>
           </select>
         </div>
         <div class="option-group">
-          <label>Intensidad: <span id="autoStrengthValue" style="color:var(--teal-dark);">75</span>%</label>
+          <label><span data-i18n="auto_intensity_lbl">Intensidad</span>: <span id="autoStrengthValue" style="color:var(--teal-dark);">75</span>%</label>
           <input type="range" id="autoStrength" min="10" max="100" value="75">
         </div>
       </div>
     </div>
 
     <div class="tools-panel">
-      <div class="auto-panel-title" style="color: var(--rust);">Herramientas Adicionales</div>
+      <div class="auto-panel-title" style="color: var(--rust);" data-i18n="tools_title">Herramientas Adicionales</div>
       <div class="tools-grid">
-        <button class="tool-btn" id="rotateLeftBtn">↺ Girar Izq</button>
-        <button class="tool-btn" id="rotateRightBtn">↻ Girar Der</button>
-        <button class="tool-btn" id="flipHBtn">↔ Voltear H</button>
-        <button class="tool-btn" id="flipVBtn">↕ Voltear V</button>
-        <button class="tool-btn" id="cropBtn" style="flex-basis: 100%; background: var(--teal); color: white; border-color: var(--teal-dark);">✂️ Recortar Imagen (Hacer clic para abrir editor)</button>
+        <button class="tool-btn" id="rotateLeftBtn" data-i18n="tool_rot_left">↺ Girar Izq</button>
+        <button class="tool-btn" id="rotateRightBtn" data-i18n="tool_rot_right">↻ Girar Der</button>
+        <button class="tool-btn" id="flipHBtn" data-i18n="tool_flip_h">↔ Voltear H</button>
+        <button class="tool-btn" id="flipVBtn" data-i18n="tool_flip_v">↕ Voltear V</button>
+        <button class="tool-btn" id="cropBtn" style="flex-basis: 100%; background: var(--teal); color: white; border-color: var(--teal-dark);" data-i18n="tool_crop">✂️ Recortar Imagen (Hacer clic para abrir editor)</button>
       </div>
     </div>
 
     <div class="buttons">
-      <button class="btn-secondary" id="resetBtn">Limpiar</button>
-      <button class="btn-teal" id="processBtn" disabled>Procesar todas</button>
-      <button class="btn-primary" id="downloadBtn" disabled>Descargar ZIP</button>
+      <button class="btn-secondary" id="resetBtn" data-i18n="btn_clear">Limpiar</button>
+      <button class="btn-teal" id="processBtn" disabled data-i18n="btn_process">Procesar todas</button>
+      <button class="btn-primary" id="downloadBtn" disabled data-i18n="btn_download">Guardar ZIP</button>
     </div>
 
     <div class="progress-wrap" id="progressWrap">
-      <div class="progress-label"><span>Progreso</span><span id="progressPercent">0%</span></div>
+      <div class="progress-label"><span data-i18n="lbl_progress">Progreso</span><span id="progressPercent">0%</span></div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <p class="progress-text" id="progressText">Esperando…</p>
+      <p class="progress-text" id="progressText" data-i18n="lbl_waiting">Esperando…</p>
     </div>
 
     <div class="status" id="status"></div>
@@ -249,34 +253,71 @@
   </section>
 
   <section class="panel" id="listPanel" style="display:none;">
-    <span class="panel-label">03 · Cola</span>
+    <span class="panel-label" data-i18n="panel3_title">03 · Cola</span>
     <div class="file-list-header">
-      <h3>Imágenes en cola</h3>
+      <h3 data-i18n="lbl_queue">Imágenes en cola</h3>
       <span class="file-count" id="fileCount">0 archivos</span>
     </div>
     <div class="file-list show" id="fileList"></div>
   </section>
 
   <footer class="footer">
-    <div class="badge">100% local · Desktop</div>
-    <p>Tus imágenes nunca salen de tu equipo</p>
+    <div class="badge" data-i18n="badge_local">100% local · Desktop</div>
+    <p data-i18n="footer_privacy">Tus imágenes nunca salen de tu equipo</p>
     <p style="margin-top:12px; opacity:0.8;">Desarrollado por Jualmarxkh Dominguez Quiñones (JUALARD)</p>
     <p style="margin-top:6px; opacity:0.5;">Pixel Press © Edición Retro 2026</p>
   </footer>
 </div>
 
-<!-- Modal para Recortar -->
 <div class="editor-modal" id="cropModal">
   <div class="editor-container">
     <canvas id="cropCanvas"></canvas>
   </div>
   <div class="editor-controls">
-    <button class="btn-secondary" id="cancelCropBtn">Cancelar</button>
-    <button class="btn-primary" id="applyCropBtn">Aplicar Recorte</button>
+    <button class="btn-secondary" id="cancelCropBtn" data-i18n="btn_cancel">Cancelar</button>
+    <button class="btn-primary" id="applyCropBtn" data-i18n="btn_apply">Aplicar Recorte</button>
   </div>
 </div>
 
 <script>
+  const translations = {
+    es: {
+      kicker: "Edición Desktop · Nº 07", subtitle: "Redimensionador + Corrección + Herramientas Pro",
+      panel1_title: "01 · Cargar", drop_text: "Haz clic o <strong>arrastra</strong> tus imágenes aquí", drop_hint: "JPG · PNG · WEBP — Ctrl+O para abrir el selector",
+      panel2_title: "02 · Ajustes", lbl_width: "Ancho (px)", lbl_height: "Alto (px)", lbl_format: "Formato",
+      chk_ratio: "Mantener proporción (recomendado)", chk_optimize: "Solo optimizar peso (ignorar ancho y alto)",
+      lbl_quality: "Calidad de salida", auto_title: "Mejora automática de iluminación", auto_check: "Corregir automáticamente imágenes oscuras",
+      auto_mode_lbl: "Modo", auto_mode_auto: "Auto (solo si está oscura)", auto_mode_always: "Siempre (realza todas)", auto_mode_off: "Nunca", auto_intensity_lbl: "Intensidad",
+      tools_title: "Herramientas Adicionales", tool_rot_left: "↺ Girar Izq", tool_rot_right: "↻ Girar Der", tool_flip_h: "↔ Voltear H", tool_flip_v: "↕ Voltear V", tool_crop: "✂️ Recortar Imagen (Hacer clic para abrir editor)",
+      btn_clear: "Limpiar", btn_process: "Procesar todas", btn_download: "Guardar ZIP", btn_cancel: "Cancelar", btn_apply: "Aplicar Recorte",
+      lbl_progress: "Progreso", lbl_waiting: "Esperando…", panel3_title: "03 · Cola", lbl_queue: "Imágenes en cola",
+      badge_local: "100% local · Desktop", footer_privacy: "Tus imágenes nunca salen de tu equipo"
+    },
+    en: {
+      kicker: "Desktop Edition · Nº 07", subtitle: "Resizer + Correction + Pro Tools",
+      panel1_title: "01 · Upload", drop_text: "Click or <strong>drag</strong> your images here", drop_hint: "JPG · PNG · WEBP — Ctrl+O to open file picker",
+      panel2_title: "02 · Settings", lbl_width: "Width (px)", lbl_height: "Height (px)", lbl_format: "Format",
+      chk_ratio: "Keep aspect ratio (recommended)", chk_optimize: "Optimize weight only (ignore width & height)",
+      lbl_quality: "Output quality", auto_title: "Automatic lighting enhancement", auto_check: "Automatically correct dark images",
+      auto_mode_lbl: "Mode", auto_mode_auto: "Auto (only if dark)", auto_mode_always: "Always (enhance all)", auto_mode_off: "Never", auto_intensity_lbl: "Intensity",
+      tools_title: "Additional Tools", tool_rot_left: "↺ Rotate Left", tool_rot_right: "↻ Rotate Right", tool_flip_h: "↔ Flip H", tool_flip_v: "↕ Flip V", tool_crop: "✂️ Crop Image (Click to open editor)",
+      btn_clear: "Clear", btn_process: "Process All", btn_download: "Save ZIP", btn_cancel: "Cancel", btn_apply: "Apply Crop",
+      lbl_progress: "Progress", lbl_waiting: "Waiting…", panel3_title: "03 · Queue", lbl_queue: "Images in queue",
+      badge_local: "100% local · Desktop", footer_privacy: "Your images never leave your device"
+    }
+  };
+
+  let currentLang = 'es';
+  function updateLanguage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) el.innerHTML = translations[lang][key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+  }
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => updateLanguage(btn.dataset.lang)));
+
   const dropZone = document.getElementById('dropZone');
   const fileInput = document.getElementById('fileInput');
   const widthInput = document.getElementById('width');
@@ -303,60 +344,44 @@
   const listPanel = document.getElementById('listPanel');
   const fileCount = document.getElementById('fileCount');
 
-  // Modales y herramientas
   const cropModal = document.getElementById('cropModal');
   const cropCanvas = document.getElementById('cropCanvas');
   const cancelCropBtn = document.getElementById('cancelCropBtn');
   const applyCropBtn = document.getElementById('applyCropBtn');
   const cropBtn = document.getElementById('cropBtn');
   
-  let files = [];
-  let isProcessing = false;
+  let files = [], isProcessing = false;
   let globalTransform = { rotation: 0, flipH: false, flipV: false, crop: null };
 
-  function formatBytes(bytes) {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-  }
+  function formatBytes(bytes) { if (bytes < 1024) return bytes + ' B'; if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'; return (bytes / (1024 * 1024)).toFixed(2) + ' MB'; }
   function showStatus(msg, type = 'info') { status.textContent = msg; status.className = 'status show ' + type; }
   function hideStatus() { status.className = 'status'; }
-  function loadImage(file) { return new Promise((resolve, reject) => { const url = URL.createObjectURL(file); const img = new Image(); img.onload = () => { URL.revokeObjectURL(url); resolve(img); }; img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Imagen inválida')); }; img.src = url; }); }
+  function loadImage(file) { return new Promise((resolve, reject) => { const url = URL.createObjectURL(file); const img = new Image(); img.onload = () => { URL.revokeObjectURL(url); resolve(img); }; img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Invalid')); }; img.src = url; }); }
   function outputName(originalName) { return originalName; }
 
-  // --- Lógica de Corrección de Iluminación ---
   function analyzeLuminosity(ctx, w, h) {
-    const imageData = ctx.getImageData(0, 0, w, h);
-    const data = imageData.data;
-    const histogram = new Uint32Array(256);
-    let totalPixels = 0, sumBrightness = 0;
+    const imageData = ctx.getImageData(0, 0, w, h); const data = imageData.data;
+    const histogram = new Uint32Array(256); let totalPixels = 0, sumBrightness = 0;
     const step = Math.max(1, Math.floor((w * h) / 200000));
     for (let i = 0; i < data.length; i += 4 * step) {
-      const r = data[i], g = data[i+1], b = data[i+2];
-      const lum = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+      const r = data[i], g = data[i+1], b = data[i+2]; const lum = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
       histogram[lum]++; sumBrightness += lum; totalPixels++;
     }
     const meanBrightness = sumBrightness / totalPixels;
-    let cumulative = 0, p2 = 0, p98 = 255;
-    const target2 = totalPixels * 0.02, target98 = totalPixels * 0.98;
+    let cumulative = 0, p2 = 0, p98 = 255; const target2 = totalPixels * 0.02, target98 = totalPixels * 0.98;
     for (let i = 0; i < 256; i++) {
       cumulative += histogram[i];
       if (p2 === 0 && cumulative >= target2) p2 = i;
       if (p98 === 255 && cumulative >= target98) { p98 = i; break; }
     }
-    if (p98 <= p2) p98 = 255;
-    return { meanBrightness, p2, p98 };
+    if (p98 <= p2) p98 = 255; return { meanBrightness, p2, p98 };
   }
   function applyCorrection(ctx, w, h, p2, p98, gamma, strength) {
-    const imageData = ctx.getImageData(0, 0, w, h);
-    const data = imageData.data;
-    const range = Math.max(1, p98 - p2);
+    const imageData = ctx.getImageData(0, 0, w, h); const data = imageData.data; const range = Math.max(1, p98 - p2);
     const lut = new Uint8ClampedArray(256);
     for (let i = 0; i < 256; i++) {
-      let v = (i - p2) / range * 255;
-      v = Math.max(0, Math.min(255, v));
-      v = Math.pow(v / 255, gamma) * 255;
-      v = i + (v - i) * strength;
+      let v = (i - p2) / range * 255; v = Math.max(0, Math.min(255, v));
+      v = Math.pow(v / 255, gamma) * 255; v = i + (v - i) * strength;
       lut[i] = Math.round(Math.max(0, Math.min(255, v)));
     }
     for (let i = 0; i < data.length; i += 4) { data[i] = lut[data[i]]; data[i + 1] = lut[data[i + 1]]; data[i + 2] = lut[data[i + 2]]; }
@@ -367,163 +392,109 @@
     const { meanBrightness, p2, p98 } = analyzeLuminosity(ctx, w, h);
     if (mode === 'auto' && meanBrightness >= 100) return false;
     let gamma = meanBrightness < 100 ? (0.65 + (0.35 * (meanBrightness / 100))) : 1.0;
-    applyCorrection(ctx, w, h, p2, p98, gamma, parseInt(strength) / 100);
-    return true;
+    applyCorrection(ctx, w, h, p2, p98, gamma, parseInt(strength) / 100); return true;
   }
 
-  // --- Lógica de Procesamiento y Transformación ---
   async function processOne(item, targetW, targetH, format, quality, mode, strength) {
     const img = await loadImage(item.file);
-    
-    let canvas = document.createElement('canvas');
-    let ctx = canvas.getContext('2d', { willReadFrequently: true });
-
-    // 1. Aplicar rotación y volteo
+    let canvas = document.createElement('canvas'); let ctx = canvas.getContext('2d', { willReadFrequently: true });
     let w = img.width, h = img.height;
-    if (globalTransform.rotation === 90 || globalTransform.rotation === 270) {
-      w = img.height; h = img.width;
-    }
+    if (globalTransform.rotation === 90 || globalTransform.rotation === 270) { w = img.height; h = img.width; }
     canvas.width = w; canvas.height = h;
-    
-    ctx.translate(w / 2, h / 2);
-    ctx.rotate(globalTransform.rotation * Math.PI / 180);
+    ctx.translate(w / 2, h / 2); ctx.rotate(globalTransform.rotation * Math.PI / 180);
     ctx.scale(globalTransform.flipH ? -1 : 1, globalTransform.flipV ? -1 : 1);
     ctx.drawImage(img, -img.width / 2, -img.height / 2);
 
-    // 2. Aplicar Recorte (Si existe)
     if (globalTransform.crop) {
-      const c = globalTransform.crop;
-      const cropCanvas = document.createElement('canvas');
-      cropCanvas.width = c.width; cropCanvas.height = c.height;
-      const cropCtx = cropCanvas.getContext('2d');
+      const c = globalTransform.crop; const cropCanvas = document.createElement('canvas');
+      cropCanvas.width = c.width; cropCanvas.height = c.height; const cropCtx = cropCanvas.getContext('2d');
       cropCtx.drawImage(canvas, c.x, c.y, c.width, c.height, 0, 0, c.width, c.height);
-      canvas = cropCanvas;
-      ctx = cropCtx;
+      canvas = cropCanvas; ctx = cropCtx;
     }
 
-    // 3. Redimensionar (o solo optimizar)
-    let finalW = canvas.width;
-    let finalH = canvas.height;
-    
+    let finalW = canvas.width, finalH = canvas.height;
     if (!optimizeOnly.checked && targetW) {
-      finalW = targetW;
-      finalH = keepRatio.checked ? Math.round(targetW / (canvas.width / canvas.height)) : (targetH || finalW);
+      finalW = targetW; finalH = keepRatio.checked ? Math.round(targetW / (canvas.width / canvas.height)) : (targetH || finalW);
     } else if (!optimizeOnly.checked && targetH && !targetW) {
-      finalH = targetH;
-      finalW = keepRatio.checked ? Math.round(targetH * (canvas.width / canvas.height)) : finalH;
+      finalH = targetH; finalW = keepRatio.checked ? Math.round(targetH * (canvas.width / canvas.height)) : finalH;
     }
-
     if (finalW !== canvas.width || finalH !== canvas.height) {
-      const resizedCanvas = document.createElement('canvas');
-      resizedCanvas.width = finalW; resizedCanvas.height = finalH;
+      const resizedCanvas = document.createElement('canvas'); resizedCanvas.width = finalW; resizedCanvas.height = finalH;
       const resCtx = resizedCanvas.getContext('2d');
       if (format === 'image/jpeg') { resCtx.fillStyle = '#ffffff'; resCtx.fillRect(0, 0, finalW, finalH); }
       resCtx.imageSmoothingEnabled = true; resCtx.imageSmoothingQuality = 'high';
-      resCtx.drawImage(canvas, 0, 0, finalW, finalH);
-      canvas = resizedCanvas;
-      ctx = resCtx;
+      resCtx.drawImage(canvas, 0, 0, finalW, finalH); canvas = resizedCanvas; ctx = resCtx;
     }
-
-    // 4. Corrección de iluminación
     const fixed = autoCorrect(ctx, canvas.width, canvas.height, mode, strength);
-
     const blob = await new Promise(res => canvas.toBlob(res, format, quality));
     canvas.width = 0; canvas.height = 0;
-    if (!blob) throw new Error('Error al generar blob');
+    if (!blob) throw new Error('Blob error');
     return { blob, outName: outputName(item.file.name), fixed };
   }
 
-  // --- UI y Herramientas Globales ---
-  document.getElementById('rotateLeftBtn').addEventListener('click', () => { globalTransform.rotation = (globalTransform.rotation - 90 + 360) % 360; showStatus('Rotación: ' + globalTransform.rotation + '° (Se aplicará al procesar)', 'info'); });
-  document.getElementById('rotateRightBtn').addEventListener('click', () => { globalTransform.rotation = (globalTransform.rotation + 90) % 360; showStatus('Rotación: ' + globalTransform.rotation + '° (Se aplicará al procesar)', 'info'); });
-  document.getElementById('flipHBtn').addEventListener('click', () => { globalTransform.flipH = !globalTransform.flipH; showStatus('Volteo Horizontal ' + (globalTransform.flipH ? 'Activado' : 'Desactivado'), 'info'); });
-  document.getElementById('flipVBtn').addEventListener('click', () => { globalTransform.flipV = !globalTransform.flipV; showStatus('Volteo Vertical ' + (globalTransform.flipV ? 'Activado' : 'Desactivado'), 'info'); });
+  document.getElementById('rotateLeftBtn').addEventListener('click', () => { globalTransform.rotation = (globalTransform.rotation - 90 + 360) % 360; showStatus(currentLang === 'es' ? `Rotación: ${globalTransform.rotation}°` : `Rotation: ${globalTransform.rotation}°`, 'info'); });
+  document.getElementById('rotateRightBtn').addEventListener('click', () => { globalTransform.rotation = (globalTransform.rotation + 90) % 360; showStatus(currentLang === 'es' ? `Rotación: ${globalTransform.rotation}°` : `Rotation: ${globalTransform.rotation}°`, 'info'); });
+  document.getElementById('flipHBtn').addEventListener('click', () => { globalTransform.flipH = !globalTransform.flipH; showStatus(currentLang === 'es' ? 'Volteo H activado' : 'H Flip activated', 'info'); });
+  document.getElementById('flipVBtn').addEventListener('click', () => { globalTransform.flipV = !globalTransform.flipV; showStatus(currentLang === 'es' ? 'Volteo V activado' : 'V Flip activated', 'info'); });
 
-  // --- Editor de Recorte (Crop) ---
-  let isDragging = false, startX = 0, startY = 0, currentRect = null;
-  let baseImage = null;
-
+  let isDragging = false, startX = 0, startY = 0, currentRect = null; let baseImage = null;
   cropBtn.addEventListener('click', async () => {
-    if (!files.length) { showStatus('Carga al menos una imagen para usar el recorte.', 'error'); return; }
-    baseImage = await loadImage(files[0].file);
-    cropModal.classList.add('show');
-    drawCropCanvas();
+    if (!files.length) { showStatus(currentLang === 'es' ? 'Carga al menos una imagen.' : 'Load at least one image.', 'error'); return; }
+    baseImage = await loadImage(files[0].file); cropModal.classList.add('show'); drawCropCanvas();
   });
-
   function drawCropCanvas() {
-    const maxW = window.innerWidth * 0.85;
-    const maxH = window.innerHeight * 0.7;
+    const maxW = window.innerWidth * 0.85, maxH = window.innerHeight * 0.7;
     let scale = Math.min(maxW / baseImage.width, maxH / baseImage.height, 1);
-    cropCanvas.width = baseImage.width * scale;
-    cropCanvas.height = baseImage.height * scale;
-    const ctx = cropCanvas.getContext('2d');
-    ctx.drawImage(baseImage, 0, 0, cropCanvas.width, cropCanvas.height);
+    cropCanvas.width = baseImage.width * scale; cropCanvas.height = baseImage.height * scale;
+    const ctx = cropCanvas.getContext('2d'); ctx.drawImage(baseImage, 0, 0, cropCanvas.width, cropCanvas.height);
   }
-
-  cropCanvas.addEventListener('mousedown', (e) => {
-    const rect = cropCanvas.getBoundingClientRect();
-    startX = e.clientX - rect.left; startY = e.clientY - rect.top;
-    isDragging = true; currentRect = null;
-  });
+  cropCanvas.addEventListener('mousedown', (e) => { const rect = cropCanvas.getBoundingClientRect(); startX = e.clientX - rect.left; startY = e.clientY - rect.top; isDragging = true; currentRect = null; });
   cropCanvas.addEventListener('mousemove', (e) => {
-    if (!isDragging) return;
-    const rect = cropCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left, y = e.clientY - rect.top;
-    drawCropCanvas();
-    const ctx = cropCanvas.getContext('2d');
-    ctx.strokeStyle = '#e6a532'; ctx.lineWidth = 3; ctx.setLineDash([5, 5]);
-    ctx.strokeRect(startX, startY, x - startX, y - startY);
+    if (!isDragging) return; const rect = cropCanvas.getBoundingClientRect(); const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    drawCropCanvas(); const ctx = cropCanvas.getContext('2d');
+    ctx.strokeStyle = '#e6a532'; ctx.lineWidth = 3; ctx.setLineDash([5, 5]); ctx.strokeRect(startX, startY, x - startX, y - startY);
     currentRect = { x: Math.min(startX, x), y: Math.min(startY, y), w: Math.abs(x - startX), h: Math.abs(y - startY) };
   });
   cropCanvas.addEventListener('mouseup', () => { isDragging = false; });
-
   cancelCropBtn.addEventListener('click', () => { cropModal.classList.remove('show'); globalTransform.crop = null; });
   applyCropBtn.addEventListener('click', () => {
-    if (!currentRect || currentRect.w < 10 || currentRect.h < 10) { showStatus('El recorte es muy pequeño.', 'error'); return; }
-    const scaleX = baseImage.width / cropCanvas.width;
-    const scaleY = baseImage.height / cropCanvas.height;
+    if (!currentRect || currentRect.w < 10 || currentRect.h < 10) { showStatus('Error: Small crop.', 'error'); return; }
+    const scaleX = baseImage.width / cropCanvas.width, scaleY = baseImage.height / cropCanvas.height;
     globalTransform.crop = { x: currentRect.x * scaleX, y: currentRect.y * scaleY, width: currentRect.w * scaleX, height: currentRect.h * scaleY };
-    cropModal.classList.remove('show');
-    showStatus('Área de recorte guardada. Se aplicará al procesar.', 'success');
+    cropModal.classList.remove('show'); showStatus(currentLang === 'es' ? 'Área de recorte guardada.' : 'Crop area saved.', 'success');
   });
 
-  // --- Flujo Principal ---
   dropZone.addEventListener('click', () => fileInput.click());
   ['dragenter','dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); }));
   ['dragleave','drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('dragover'); }));
   dropZone.addEventListener('drop', e => { if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
   fileInput.addEventListener('change', e => { if (e.target.files.length) addFiles([...e.target.files]); fileInput.value = ''; });
-  
   window.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'o') { e.preventDefault(); if (!isProcessing) fileInput.click(); } });
 
   function addFiles(newFiles) {
-    if (isProcessing) return;
-    const valid = newFiles.filter(f => f.type.startsWith('image/'));
-    if (!valid.length) { showStatus('No hay imágenes válidas.', 'error'); return; }
+    if (isProcessing) return; const valid = newFiles.filter(f => f.type.startsWith('image/'));
+    if (!valid.length) { showStatus('No images.', 'error'); return; }
     for (const f of valid) files.push({ file: f, thumbUrl: URL.createObjectURL(f), status: 'pending', blob: null, outName: null });
-    renderFileList(); processBtn.disabled = files.length === 0; showStatus(`Añadidas ${valid.length} imagen(es).`, 'info');
+    renderFileList(); processBtn.disabled = files.length === 0; showStatus(`+${valid.length} images.`, 'info');
   }
 
   function renderFileList() {
     if (!files.length) { listPanel.style.display = 'none'; fileList.innerHTML = ''; return; }
-    listPanel.style.display = 'block'; fileCount.textContent = `${files.length} archivos`;
+    listPanel.style.display = 'block'; fileCount.textContent = `${files.length} ${currentLang === 'es' ? 'archivos' : 'files'}`;
     fileList.innerHTML = files.map((f, i) => `
       <div class="file-item" data-idx="${i}">
         <span class="file-index">${String(i+1).padStart(3,'0')}</span>
         <img class="file-thumb" src="${f.thumbUrl}" alt="">
         <span class="file-name" title="${f.file.name}">${f.file.name}</span>
         <span class="file-size">${formatBytes(f.file.size)}</span>
-        <span class="file-status ${f.status}">${f.status === 'pending' ? 'Pendiente' : f.status}</span>
+        <span class="file-status ${f.status}">${f.status}</span>
       </div>`).join('');
   }
 
   function updateItemStatus(index, newStatus) {
     files[index].status = newStatus;
     const el = fileList.querySelector(`.file-item[data-idx="${index}"] .file-status`);
-    if (el) {
-      el.className = 'file-status ' + newStatus;
-      el.textContent = ({ pending:'Pendiente', processing:'Procesando', done:'✔ Listo', fixed:'☀ Corregida', error:'✖ Error' })[newStatus] || newStatus;
-    }
+    if (el) { el.className = 'file-status ' + newStatus; el.textContent = newStatus; }
   }
 
   processBtn.addEventListener('click', async () => {
@@ -531,70 +502,74 @@
     isProcessing = true; processBtn.disabled = true; resetBtn.disabled = true; downloadBtn.disabled = true;
     summary.classList.remove('show'); hideStatus(); progressWrap.classList.add('show');
     
-    let targetW = parseInt(widthInput.value) || 0;
-    let targetH = parseInt(heightInput.value) || 0;
+    let targetW = parseInt(widthInput.value) || 0; let targetH = parseInt(heightInput.value) || 0;
     const mode = autoMode.value, strength = autoStrength.value, format = formatSelect.value, quality = parseInt(qualityInput.value) / 100;
-
     let okCount = 0, errCount = 0, fixedCount = 0, totalOrig = 0, totalNew = 0;
-    const startTime = performance.now();
 
     for (let i = 0; i < files.length; i++) {
-      updateItemStatus(i, 'processing');
-      progressFill.style.width = Math.round((i / files.length) * 100) + '%';
+      updateItemStatus(i, 'processing'); progressFill.style.width = Math.round((i / files.length) * 100) + '%';
       progressPercent.textContent = Math.round((i / files.length) * 100) + '%';
-      progressText.textContent = `Procesando ${i + 1} de ${files.length}…`;
+      progressText.textContent = currentLang === 'es' ? `Procesando ${i + 1} de ${files.length}…` : `Processing ${i + 1} of ${files.length}…`;
 
       try {
         const result = await processOne(files[i], targetW, targetH, format, quality, mode, strength);
         files[i].blob = result.blob; files[i].outName = result.outName;
         totalOrig += files[i].file.size; totalNew += result.blob.size;
-        updateItemStatus(i, result.fixed ? 'fixed' : 'done');
-        okCount++; if (result.fixed) fixedCount++;
-      } catch (e) { console.error(e); updateItemStatus(i, 'error'); errCount++; }
+        updateItemStatus(i, result.fixed ? 'fixed' : 'done'); okCount++; if (result.fixed) fixedCount++;
+      } catch (e) { updateItemStatus(i, 'error'); errCount++; }
       await new Promise(r => setTimeout(r, 0));
     }
-
     progressFill.style.width = '100%'; progressPercent.textContent = '100%';
-    progressText.textContent = `Completado en ${((performance.now() - startTime) / 1000).toFixed(1)}s`;
-    
-    summary.innerHTML = `<strong>${okCount}</strong> procesadas · <strong>${errCount}</strong> errores · <strong>${fixedCount}</strong> corregidas<br>
-      Peso original: <strong>${formatBytes(totalOrig)}</strong> → Final: <strong>${formatBytes(totalNew)}</strong>`;
-    summary.classList.add('show');
-
-    downloadBtn.disabled = okCount === 0; isProcessing = false; resetBtn.disabled = false; processBtn.disabled = false;
-    showStatus(errCount > 0 ? `${errCount} errores.` : `Procesamiento completado.`, errCount > 0 ? 'error' : 'success');
+    summary.innerHTML = `<strong>${okCount}</strong> processed · <strong>${errCount}</strong> errors · <strong>${fixedCount}</strong> fixed<br>Weight: <strong>${formatBytes(totalOrig)}</strong> → <strong>${formatBytes(totalNew)}</strong>`;
+    summary.classList.add('show'); downloadBtn.disabled = okCount === 0; isProcessing = false; resetBtn.disabled = false; processBtn.disabled = false;
   });
 
+  // --- DESCARGA (El truco original que SÍ funciona) ---
   downloadBtn.addEventListener('click', async () => {
-    if (!files.some(f => f.blob)) return;
-    downloadBtn.disabled = true; showStatus('Empaquetando ZIP…', 'info');
+    if (!files.some(f => f.blob)) return; 
+    downloadBtn.disabled = true; 
+    showStatus(currentLang === 'es' ? 'Empaquetando ZIP…' : 'Zipping…', 'info');
+
     const zip = new JSZip(); const usedNames = new Set();
     files.forEach(f => {
-      if (!f.blob) return;
-      let name = f.outName; let n = 1;
-      while (usedNames.has(name)) {
-        const dot = name.lastIndexOf('.');
-        name = dot > 0 ? f.outName.slice(0, dot) + `_${n++}` + f.outName.slice(dot) : f.outName + `_${n++}`;
-      }
+      if (!f.blob) return; let name = f.outName; let n = 1;
+      while (usedNames.has(name)) { const dot = name.lastIndexOf('.'); name = dot > 0 ? f.outName.slice(0, dot) + `_${n++}` + f.outName.slice(dot) : f.outName + `_${n++}`; }
       usedNames.add(name); zip.file(name, f.blob);
     });
-    const content = await zip.generateAsync({ type: 'blob' }, (meta) => {
-      progressFill.style.width = meta.percent + '%'; progressPercent.textContent = Math.round(meta.percent) + '%';
-      progressText.textContent = `ZIP: ${meta.percent.toFixed(0)}%`;
-    });
-    const url = URL.createObjectURL(content); const a = document.createElement('a');
-    a.href = url; a.download = 'imagenes_redimensionadas.zip'; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    showStatus('ZIP descargado.', 'success'); downloadBtn.disabled = false;
+
+    try {
+      const content = await zip.generateAsync({ type: 'blob' }, (meta) => {
+        progressFill.style.width = meta.percent + '%'; 
+        progressPercent.textContent = Math.round(meta.percent) + '%'; 
+        progressText.textContent = `ZIP: ${meta.percent.toFixed(0)}%`;
+      });
+      
+      const url = URL.createObjectURL(content);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'imagenes_procesadas.zip';
+      
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      
+      showStatus(currentLang === 'es' ? 'ZIP generado y descargado.' : 'ZIP generated and downloaded.', 'success');
+      progressText.textContent = currentLang === 'es' ? 'Completado.' : 'Completed.';
+    } catch (error) {
+      alert("ERROR EN EL PROCESO: " + error.message);
+      console.error(error);
+    }
+    
+    downloadBtn.disabled = false;
   });
 
   resetBtn.addEventListener('click', () => {
-    if (isProcessing) return;
-    files.forEach(f => URL.revokeObjectURL(f.thumbUrl)); files = [];
+    if (isProcessing) return; files.forEach(f => URL.revokeObjectURL(f.thumbUrl)); files = [];
     fileInput.value = ''; widthInput.value = ''; heightInput.value = '';
     qualityInput.value = 85; qualityValue.textContent = '85'; formatSelect.value = 'image/jpeg';
-    keepRatio.checked = true; optimizeOnly.checked = false; autoFix.checked = true;
-    autoMode.value = 'auto'; autoStrength.value = 75; autoStrengthValue.textContent = '75';
+    keepRatio.checked = true; optimizeOnly.checked = false; autoFix.checked = true; autoMode.value = 'auto'; autoStrength.value = 75; autoStrengthValue.textContent = '75';
     globalTransform = { rotation: 0, flipH: false, flipV: false, crop: null };
     fileList.innerHTML = ''; listPanel.style.display = 'none'; progressWrap.classList.remove('show');
     progressFill.style.width = '0%'; progressPercent.textContent = '0%'; summary.classList.remove('show');
@@ -602,7 +577,7 @@
   });
 
   qualityInput.addEventListener('input', () => qualityValue.textContent = qualityInput.value);
-  autoStrength.addEventListener('input', () => autoStrengthValue.textContent = autoStrength.value);
+  autoStrength.addEventListener('input', () => autoStrengthValue.textContent = autoStrengthInput.value);
   widthInput.addEventListener('input', () => { if (keepRatio.checked && !optimizeOnly.checked) { const w = parseInt(widthInput.value); if (w > 0) heightInput.value = 'Auto'; } });
 </script>
 </body>

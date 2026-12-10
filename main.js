@@ -14,7 +14,6 @@ function createWindow() {
     title: 'Pixel Press - By Jualard',
     show: false,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
@@ -55,9 +54,7 @@ function createMenu() {
         {
           label: 'Salir',
           accelerator: process.platform === 'darwin' ? 'Cmd+Q' : 'Ctrl+Q',
-          click: function () {
-            app.quit();
-          }
+          click: function () { app.quit(); }
         }
       ]
     },
@@ -92,37 +89,29 @@ function createMenu() {
         {
           label: 'Acerca de Pixel Press',
           click: function () {
-            // Leemos la versión directamente del paquete (se actualiza solo)
             const version = app.getVersion(); 
-            
             dialog.showMessageBox(mainWindow, {
               type: 'info',
               title: 'Acerca de Pixel Press',
               message: `Pixel Press v${version}`,
-              detail: 'Desarrollado por Jualmarxkh Dominguez Quiñones (JUALARD)\n\nRedimensionador de imágenes por lotes con corrección automática.\n\n100% local · Sin telemetría.\n\nEdición Retro © 2026'
+              detail: 'Desarrollado por Jualmarxkh Dominguez Quiñones (JUALARD)\n\nRedimensionador de imágenes por lotes.\n\n100% local · Sin telemetría.'
             });
           }
         }
       ]
     }
   ];
-
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
 
 app.whenReady().then(function () {
   createWindow();
   createMenu();
-
   app.on('activate', function () {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
-    }
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
 });
 
 app.on('window-all-closed', function () {
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
+  if (process.platform !== 'darwin') app.quit();
 });

@@ -1,27 +1,20 @@
 {
   "name": "pixel-press",
   "productName": "Pixel Press",
-  "version": "2.0.3",
+  "version": "2.0.7",
   "description": "Redimensionador de imágenes por lotes con corrección automática de iluminación.",
-  "main": "loader.js",
-  "author": "Tu Nombre",
+  "main": "main.js",
+  "author": "Jualmarxkh Dominguez Quiñones (JUALARD)",
   "license": "MIT",
-  "scripts": {
-    "start": "electron .",
-    "dev": "electron . --dev",
-    "compile:bytecode": "bytenode -c main.js --electron",
+    "scripts": {
+    "start": "node_modules\\electron\\electron.exe .",
+    "dev": "node_modules\\electron\\electron.exe . --dev",
     "version:auto": "node bump-version.js",
-    "build:win": "npm run version:auto && npm run compile:bytecode && electron-builder --win"
-  },
-  "dependencies": {
-    "bytenode": "^1.5.6"
+    "build:win": "electron-builder --win"
   },
   "devDependencies": {
     "electron": "^33.4.11",
     "electron-builder": "^26.0.0"
-  },
-  "overrides": {
-    "yauzl": "^3.3.1"
   },
   "build": {
     "appId": "com.pixelpress.app",
@@ -55,11 +48,9 @@
       "installerIcon": "build/installer.ico",
       "uninstallerIcon": "build/uninstaller.ico",
       "installerHeaderIcon": "build/installer.ico"
-    },
-    "electronFuses": {
-      "runAsNode": false,
-      "enableEmbeddedAsarIntegrityValidation": true,
-      "onlyLoadAppFromAsar": true
     }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
   }
 }
